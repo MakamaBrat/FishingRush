@@ -3,23 +3,19 @@ using UnityEngine.UI;
 
 public class SettingsSwitcher : MonoBehaviour
 {
-    [Header("Audio")]
-    public AudioSource musicSource;
+ 
     public AudioSource[] sfxSources;
 
     [Header("UI Images")]
-    public Image musicImage;
+
     public Image sfxImage;
-    public Image dummyImage; // третья настройка
 
     [Header("Sprites")]
     public Sprite onSprite;
     public Sprite offSprite;
 
     [Header("States")]
-    public bool musicOn = true;
     public bool sfxOn = true;
-    public bool dummyOn = true; // третья настройка
 
     [Header("Transparency Settings")]
     [Range(0f, 1f)] public float offAlpha = 0.5f; // прозрачность, когда выключено
@@ -27,20 +23,15 @@ public class SettingsSwitcher : MonoBehaviour
 
     private void Start()
     {
-        ApplyMusicState();
+       
         ApplySfxState();
-        ApplyDummyState();
+   
     }
 
     // --------------------
     // SWITCHERS
     // --------------------
 
-    public void SwitchMusic()
-    {
-        musicOn = !musicOn;
-        ApplyMusicState();
-    }
 
     public void SwitchSfx()
     {
@@ -48,23 +39,10 @@ public class SettingsSwitcher : MonoBehaviour
         ApplySfxState();
     }
 
-    public void SwitchDummy()
-    {
-        dummyOn = !dummyOn;
-        ApplyDummyState();
-    }
 
     // --------------------
     // APPLY STATES
     // --------------------
-
-    void ApplyMusicState()
-    {
-        if (musicSource != null)
-            musicSource.mute = !musicOn;
-
-        ApplyImageState(musicImage, musicOn);
-    }
 
     void ApplySfxState()
     {
@@ -77,12 +55,7 @@ public class SettingsSwitcher : MonoBehaviour
         ApplyImageState(sfxImage, sfxOn);
     }
 
-    void ApplyDummyState()
-    {
-        ApplyImageState(dummyImage, dummyOn);
-    }
 
-    // --------------------
     // HELPER
     // --------------------
     void ApplyImageState(Image img, bool state)
